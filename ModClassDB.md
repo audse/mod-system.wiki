@@ -1,4 +1,4 @@
-[Home](../Home) &#8594; ModClassDB
+[Home](Home) &#8594; ModClassDB
 # [ModClassDB](https://github.com/audse/mod-system/tree/main/addons/mod_system/autoload/mod_class_db.gd)
 
 The `ModClassDB` class serves as a database of all classes registered to ModSystem. It provides methods for registering and unregistering classes, as well as querying the registered classes. 
