@@ -18,7 +18,7 @@ signal class_registered(cls: RegisteredClass)
 
 This signal is emitted when a class is registered to ModSystem.
 
-#### Parameters
+**Parameters**
 
 Name  | Type                   | Description
 :-----|:-----------------------|:--
@@ -34,7 +34,7 @@ signal class_unregistered(cls: RegisteredClass)
 
 This signal is emitted when a class is unregistered from ModSystem.
 
-#### Parameters
+**Parameters**
 Name  | Type                   | Description
 :-----|:-----------------------|:--
 `cls` | [`RegisteredClass`](#) | The just-unregistered class.
@@ -51,7 +51,8 @@ var registered_classes: Array[RegisteredClass]
 
 An array that holds the current registered classes.
 
-#### Type
+**Type**
+
 `Array`[[`RegisteredClass`](#)]
 
 ---
@@ -68,12 +69,12 @@ Registers a class to ModClassDB, enabling use in ModSystem.
 
 This method creates a [`RegisteredClass`](#) object for the class and adds it to the [`registered_classes`](#registered_classes) array. The [`class_registered`](#class_registered) signal is emitted after registration.
 
-#### Parameters
+**Parameters**
 Name     | Type       | Description
 :--------|:-----------|:--
 `script` | `GDScript` | The GDScript script of the class to register.
 
-#### Returns
+**Returns**
 | Type                   | Description
 |:-----------------------|:--
 | [`RegisteredClass`](#) | The just-registered class.
@@ -90,7 +91,7 @@ Unregisters a class from ModSystem.
 
 This method removes the corresponding [`RegisteredClass`](#) object from the [`registered_classes`](#registered_classes) array. The [`class_unregistered`](#class_unregistered) signal is emitted after unregistration.
 
-#### Parameters
+**Parameters**
 Name  | Type         | Description
 :-----|:-------------|:--
 `cls` | `StringName` | The name of the class to unregister.
@@ -107,12 +108,12 @@ Checks if a class name is registered with ModSystem.
 
 This method searches the [`registered_classes`](#registered_classes) array for a matching class name and returns the result.
 
-#### Parameters
+**Parameters**
 Name  | Type         | Description
 :-----|:-------------|:--
 `cls` | `StringName` | The name of the class to check.
 
-#### Returns
+**Returns**
 | Type | Description
 |:-----|:--
 | bool | `true` if the class name is registered, `false` otherwise
@@ -129,12 +130,12 @@ Checks if a script is registered with ModSystem.
 
 This method searches the [`registered_classes`](#registered_classes) array for a matching script and returns the result.
 
-#### Parameters
+**Parameters**
 Name  | Type     | Description
 :-----|:---------|:--
 `cls` | `Script` | The script to check.
 
-#### Returns
+**Returns**
 | Type | Description
 |:-----|:--
 | bool | `true` if the script class is registered, `false` otherwise
@@ -151,12 +152,12 @@ Retrieves a registered class by its name.
 
 This method searches the [`registered_classes`](#registered_classes) array for a matching class name and returns the corresponding [`RegisteredClass`](#) object.
 
-#### Parameters
+**Parameters**
 Name  | Type         | Description
 :-----|:-------------|:--
 `cls` | `StringName` | The name of the class to retrieve.
 
-#### Returns
+**Returns**
 | Type                   | Description
 |:-----------------------|:--
 | [`RegisteredClass`](#) | The registered class.
@@ -173,12 +174,12 @@ Retrieves a registered class by its script.
 
 This method searches the [`registered_classes`](#registered_classes) array for a matching script and returns the corresponding [`RegisteredClass`](#) object.
 
-#### Parameters
+**Parameters**
 Name  | Type     | Description
 :-----|:---------|:--
 `cls` | `Script` | The script to retrieve.
 
-#### Returns
+**Returns**
 | Type                   | Description
 |:-----------------------|:--
 | [`RegisteredClass`](#) | The registered class.
