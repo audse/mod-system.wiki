@@ -1,7 +1,7 @@
 [Home](Home) &#8594; ModClassDB
 # [ModClassDB](https://github.com/audse/mod-system/tree/main/addons/mod_system/autoload/mod_class_db.gd)
 
-##### Inherits `Node`
+**Inherits `Node`**
 
 The `ModClassDB` class is a **singleton** that serves as a database of all classes registered to ModSystem. It provides methods for registering classes, unregistering classes, and querying registered classes. 
 
