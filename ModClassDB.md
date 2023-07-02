@@ -122,9 +122,9 @@ Name  | Type         | Description
 `cls` | `StringName` | The name of the class to check.
 
 **Returns**
-| Type | Description
-|:-----|:--
-| bool | `true` if the class name is registered, `false` otherwise
+| Type   | Description
+|:-------|:--
+| `bool` | `true` if the class name is registered, `false` otherwise
 
 ***
 
@@ -144,9 +144,9 @@ Name  | Type     | Description
 `cls` | `Script` | The script to check.
 
 **Returns**
-| Type | Description
-|:-----|:--
-| bool | `true` if the script class is registered, `false` otherwise
+| Type   | Description
+|:-------|:--
+| `bool` | `true` if the script class is registered, `false` otherwise
 
 ***
 
