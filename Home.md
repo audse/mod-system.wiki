@@ -81,7 +81,7 @@ This is just a quick overview on how to create a mod. For more detail, check out
 
 1. [Overview](addons/mod_system/wiki/overview.md)
 2. [Autoload](addons/mod_system/wiki/autoload) -  Singletons created when your game starts.
-	1. [ModClassDB](addons/mod_system/wiki/autoload/mod_class_db.md) - Registers classes to be extensible by mods.
+	1. [ModClassDB](ModClassDB) - Registers classes to be extensible by mods.
 	2. [ModLoader](addons/mod_system/wiki/autoload/mod_loader.md) - Handles loading mods from the file system.
 	3. [ModSystem](addons/mod_system/wiki/autoload/mod_system.md) - Manages mod enabling, disabling, and granting.
 3. [Resources](addons/mod_system/wiki/resources) - Data and asset classes.
