@@ -1,4 +1,5 @@
-# ModClassDB
+[Home](../Home) &#8594; ModClassDB
+# [ModClassDB](https://github.com/audse/mod-system/tree/main/addons/mod_system/autoload/mod_class_db.gd)
 
 The `ModClassDB` class serves as a database of all classes registered to ModSystem. It provides methods for registering and unregistering classes, as well as querying the registered classes. 
 
@@ -9,71 +10,175 @@ Game developers who want their classes to be modifiable through ModSystem need t
 
 ## Signals
 
-### class_registered(cls: RegisteredClass)
+### class_registered
 
-- **Description**: This signal is emitted when a class is registered to ModSystem.
-- **Parameters**:
-  - `cls` ([`RegisteredClass`](#)): The registered class.
+```gdscript
+signal class_registered(cls: RegisteredClass)
+```
 
-### class_unregistered(cls: RegisteredClass)
+This signal is emitted when a class is registered to ModSystem.
 
-- **Description**: This signal is emitted when a class is unregistered from ModSystem.
-- **Parameters**:
-  - `cls` ([`RegisteredClass`](#)): The unregistered class.
+#### Parameters
+
+Name  | Type                   | Description
+:-----|:-----------------------|:--
+`cls` | [`RegisteredClass`](#) | The just-registered class.
+
+---
+
+### class_unregistered
+
+```gdscript
+signal class_unregistered(cls: RegisteredClass)
+```
+
+This signal is emitted when a class is unregistered from ModSystem.
+
+#### Parameters
+Name  | Type                   | Description
+:-----|:-----------------------|:--
+`cls` | [`RegisteredClass`](#) | The just-unregistered class.
+
+---
 
 ## Properties
 
-### registered_classes: Array[RegisteredClass]
+### registered_classes
 
-- **Description**: An array that holds the registered classes.
-- **Type**: Array[[`RegisteredClass`](#)]
+```gdscript
+var registered_classes: Array[RegisteredClass]
+```
+
+An array that holds the current registered classes.
+
+#### Type
+`Array`[[`RegisteredClass`](#)]
+
+---
 
 ## Methods
 
-### register(script: GDScript) -> RegisteredClass
+### register
 
-- **Description**: Registers a class with ModSystem.
-- **Parameters**:
-  - `script` (GDScript) -> The GDScript script of the class to register.
-- **Returns**: [`RegisteredClass`](#) - The registered class.
-- **Note**: The `script` parameter should be the GDScript representing the class to be registered. This method creates a [`RegisteredClass`](#) object for the class and adds it to the [`registered_classes`](#registered_classes-arrayregisteredclass) array. The [`class_registered`](#class_registeredcls-registeredclass) signal is emitted after successful registration.
+```gdscript
+func register(script: GDScript) -> RegisteredClass
+```
 
-### unregister(cls: StringName) -> void
+Registers a class to ModClassDB, enabling use in ModSystem.
 
-- **Description**: Unregisters a class from ModSystem.
-- **Parameters**:
-  - `cls` (StringName): The name of the class to unregister.
-- **Returns**: void
-- **Note**: The `cls` parameter should be the name of the class to unregister. This method removes the corresponding [`RegisteredClass`](#) object from the [`registered_classes`](#registered_classes-arrayregisteredclass) array. The [`class_unregistered`](#class_unregisteredcls-registeredclass) signal is emitted after successful unregistration.
+This method creates a [`RegisteredClass`](#) object for the class and adds it to the [`registered_classes`](#registered_classes) array. The [`class_registered`](#class_registered) signal is emitted after registration.
 
-### is_class_name_registered(cls: StringName) -> bool
+#### Parameters
+Name     | Type       | Description
+:--------|:-----------|:--
+`script` | `GDScript` | The GDScript script of the class to register.
 
-- **Description**: Checks if a class name is registered with ModSystem.
-- **Parameters**:
-  - `cls` (StringName): The name of the class to check.
-- **Returns**: bool - `true` if the class name is registered, `false` otherwise.
-- **Note**: The `cls` parameter should be the name of the class to check. This method searches the [`registered_classes`](#registered_classes-arrayregisteredclass) array for a matching class name and returns the result.
+#### Returns
+| Type                   | Description
+|:-----------------------|:--
+| [`RegisteredClass`](#) | The just-registered class.
 
-### is_script_registered(cls: Script) -> bool
+---
 
-- **Description**: Checks if a script is registered with ModSystem.
-- **Parameters**:
-  - `cls` (Script): The script to check.
-- **Returns**: bool - `true` if the script is registered, `false` otherwise.
-- **Note**: The `cls` parameter should be the script to check. This method searches the [`registered_classes`](#registered_classes-arrayregisteredclass) array for a matching script and returns the result.
+### unregister
 
-### get_by_name(cls: StringName) -> RegisteredClass
+```gdscript
+func unregister(cls: StringName) -> void
+```
 
-- **Description**: Retrieves a registered class by its name.
-- **Parameters**:
-  - `cls` (StringName): The name of the class to retrieve.
-- **Returns**: [`RegisteredClass`](#) - The registered class.
-- **Note**: The `cls` parameter should be the name of the class to retrieve. This method searches the [`registered_classes`](#registered_classes-arrayregisteredclass) array for a matching class name and returns the corresponding [`RegisteredClass`](#) object.
+Unregisters a class from ModSystem.
 
-### get_by_script(cls: Script) -> RegisteredClass
+This method removes the corresponding [`RegisteredClass`](#) object from the [`registered_classes`](#registered_classes) array. The [`class_unregistered`](#class_unregistered) signal is emitted after unregistration.
 
-- **Description**: Retrieves a registered class by its script.
-- **Parameters**:
-  - `cls` (Script): The script to retrieve.
-- **Returns**: [`RegisteredClass`](#) - The registered class.
-- **Note**: The `cls` parameter should be the script to retrieve. This method searches the [`registered_classes`](#registered_classes-arrayregisteredclass) array for a matching script and returns the corresponding [`RegisteredClass`](#) object.
+#### Parameters
+Name  | Type         | Description
+:-----|:-------------|:--
+`cls` | `StringName` | The name of the class to unregister.
+
+---
+
+### is_class_name_registered
+
+```gdscript
+func is_class_name_registered(cls: StringName) -> bool
+```
+
+Checks if a class name is registered with ModSystem.
+
+This method searches the [`registered_classes`](#registered_classes) array for a matching class name and returns the result.
+
+#### Parameters
+Name  | Type         | Description
+:-----|:-------------|:--
+`cls` | `StringName` | The name of the class to check.
+
+#### Returns
+| Type | Description
+|:-----|:--
+| bool | `true` if the class name is registered, `false` otherwise
+
+---
+
+### is_script_registered
+
+```gdscript
+func is_script_registered(cls: Script) -> bool
+```
+
+Checks if a script is registered with ModSystem.
+
+This method searches the [`registered_classes`](#registered_classes) array for a matching script and returns the result.
+
+#### Parameters
+Name  | Type     | Description
+:-----|:---------|:--
+`cls` | `Script` | The script to check.
+
+#### Returns
+| Type | Description
+|:-----|:--
+| bool | `true` if the script class is registered, `false` otherwise
+
+---
+
+### get_by_name
+
+```gdscript
+func get_by_name(cls: StringName) -> RegisteredClass
+```
+
+Retrieves a registered class by its name.
+
+This method searches the [`registered_classes`](#registered_classes) array for a matching class name and returns the corresponding [`RegisteredClass`](#) object.
+
+#### Parameters
+Name  | Type         | Description
+:-----|:-------------|:--
+`cls` | `StringName` | The name of the class to retrieve.
+
+#### Returns
+| Type                   | Description
+|:-----------------------|:--
+| [`RegisteredClass`](#) | The registered class.
+
+---
+
+### get_by_script
+
+```gdscript
+func get_by_script(cls: Script) -> RegisteredClass
+```
+
+Retrieves a registered class by its script.
+
+This method searches the [`registered_classes`](#registered_classes) array for a matching script and returns the corresponding [`RegisteredClass`](#) object.
+
+#### Parameters
+Name  | Type     | Description
+:-----|:---------|:--
+`cls` | `Script` | The script to retrieve.
+
+#### Returns
+| Type                   | Description
+|:-----------------------|:--
+| [`RegisteredClass`](#) | The registered class.
