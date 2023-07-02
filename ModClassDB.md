@@ -1,12 +1,15 @@
 [Home](Home) &#8594; ModClassDB
 # [ModClassDB](https://github.com/audse/mod-system/tree/main/addons/mod_system/autoload/mod_class_db.gd)
 
-The `ModClassDB` class serves as a database of all classes registered to ModSystem. It provides methods for registering and unregistering classes, as well as querying the registered classes. 
+##### Inherits `Node`
 
-The `ModClassDB` allows ModSystem to keep track of classes that can be extended or modified by mods.
+The `ModClassDB` class is a **singleton** that serves as a database of all classes registered to ModSystem. It provides methods for registering classes, unregistering classes, and querying registered classes. 
+
+This class allows ModSystem to keep track of classes that can be extended, modified, or referenced by mods.
 
 Game developers who want their classes to be modifiable through ModSystem need to ensure that they register their classes with the `ModClassDB` so that mods can interact with them.
 
+***
 
 ## Signals
 
@@ -16,7 +19,7 @@ Game developers who want their classes to be modifiable through ModSystem need t
 signal class_registered(cls: RegisteredClass)
 ```
 
-This signal is emitted when a class is registered to ModSystem.
+This signal is emitted when a class is registered to `ModClassDB`.
 
 **Parameters**
 
@@ -24,7 +27,7 @@ Name  | Type                   | Description
 :-----|:-----------------------|:--
 `cls` | [`RegisteredClass`](#) | The just-registered class.
 
----
+***
 
 ### class_unregistered
 
@@ -32,9 +35,10 @@ Name  | Type                   | Description
 signal class_unregistered(cls: RegisteredClass)
 ```
 
-This signal is emitted when a class is unregistered from ModSystem.
+This signal is emitted when a class is unregistered from `ModClassDB`.
 
 **Parameters**
+
 Name  | Type                   | Description
 :-----|:-----------------------|:--
 `cls` | [`RegisteredClass`](#) | The just-unregistered class.
@@ -65,7 +69,7 @@ An array that holds the current registered classes.
 func register(script: GDScript) -> RegisteredClass
 ```
 
-Registers a class to ModClassDB, enabling use in ModSystem.
+Registers a class to`ModClassDB`, enabling use in ModSystem.
 
 This method creates a [`RegisteredClass`](#) object for the class and adds it to the [`registered_classes`](#registered_classes) array. The [`class_registered`](#class_registered) signal is emitted after registration.
 
@@ -79,7 +83,7 @@ Name     | Type       | Description
 |:-----------------------|:--
 | [`RegisteredClass`](#) | The just-registered class.
 
----
+***
 
 ### unregister
 
@@ -87,16 +91,17 @@ Name     | Type       | Description
 func unregister(cls: StringName) -> void
 ```
 
-Unregisters a class from ModSystem.
+Unregisters a class from `ModClassDB`, disabling use in ModSystem.
 
 This method removes the corresponding [`RegisteredClass`](#) object from the [`registered_classes`](#registered_classes) array. The [`class_unregistered`](#class_unregistered) signal is emitted after unregistration.
 
 **Parameters**
+
 Name  | Type         | Description
 :-----|:-------------|:--
 `cls` | `StringName` | The name of the class to unregister.
 
----
+***
 
 ### is_class_name_registered
 
@@ -104,7 +109,7 @@ Name  | Type         | Description
 func is_class_name_registered(cls: StringName) -> bool
 ```
 
-Checks if a class name is registered with ModSystem.
+Checks if a class name is registered with `ModClassDB`.
 
 This method searches the [`registered_classes`](#registered_classes) array for a matching class name and returns the result.
 
@@ -118,7 +123,7 @@ Name  | Type         | Description
 |:-----|:--
 | bool | `true` if the class name is registered, `false` otherwise
 
----
+***
 
 ### is_script_registered
 
@@ -126,7 +131,7 @@ Name  | Type         | Description
 func is_script_registered(cls: Script) -> bool
 ```
 
-Checks if a script is registered with ModSystem.
+Checks if a script is registered with `ModClassDB`.
 
 This method searches the [`registered_classes`](#registered_classes) array for a matching script and returns the result.
 
@@ -140,7 +145,7 @@ Name  | Type     | Description
 |:-----|:--
 | bool | `true` if the script class is registered, `false` otherwise
 
----
+***
 
 ### get_by_name
 
@@ -162,7 +167,7 @@ Name  | Type         | Description
 |:-----------------------|:--
 | [`RegisteredClass`](#) | The registered class.
 
----
+***
 
 ### get_by_script
 
@@ -183,3 +188,4 @@ Name  | Type     | Description
 | Type                   | Description
 |:-----------------------|:--
 | [`RegisteredClass`](#) | The registered class.
+
