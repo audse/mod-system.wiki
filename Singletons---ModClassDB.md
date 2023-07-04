@@ -1,4 +1,4 @@
-[Home](Home) &#8594; `ModClassDB` Singleton
+[Home](Home) &#8594; Singletons &#8594; `ModClassDB`
 
 [**See the code at `mod_class_db.gd`**](https://github.com/audse/mod-system/tree/main/addons/mod_system/autoload/mod_class_db.gd)
 
