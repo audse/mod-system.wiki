@@ -1,4 +1,4 @@
-[Home](Home) &#8594; ModClassDB 
+[Home](Home) &#8594; `ModClassDB` Singleton
 
 [**See the code at `mod_class_db.gd`**](https://github.com/audse/mod-system/tree/main/addons/mod_system/autoload/mod_class_db.gd)
 
@@ -85,6 +85,29 @@ Name     | Type       | Description
 | Type                   | Description
 |:-----------------------|:--
 | [`RegisteredClass`](#) | The just-registered class.
+
+***
+
+### register_with_name
+
+```gdscript
+func register_with_name(cls: StringName, script: GDScript) -> RegisteredClass
+```
+
+Registers a class to `ModClassDB` with the given name, enabling use in ModSystem.
+
+This method creates a [`RegisteredClass`](#) object for the class and adds it to the [`registered_classes`](#registered_classes) array. The [`class_registered`](#class_registered) signal is emitted after registration.
+
+**Parameters**
+| Name     | Type         | Description                                                                  |
+| :------- | :----------- | :--------------------------------------------------------------------------- |
+| `cls`    | `StringName` | The name to use when registering the class. See [`RegisteredClass.name`](#). |
+| `script` | `GDScript`   | The GDScript script of the class to register.                                |
+
+**Returns**
+| Type                   | Description                |
+| :--------------------- | :------------------------- |
+| [`RegisteredClass`](#) | The just-registered class. |
 
 ***
 
