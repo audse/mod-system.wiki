@@ -1,4 +1,4 @@
-[Home](Home) &#8594; ModLoader 
+[Home](Home) &#8594; `ModLoader` Singleton
 
 [**See the code at `mod_loader.gd`**](https://github.com/audse/mod-system/tree/main/addons/mod_system/autoload/mod_loader.gd)
 
@@ -18,13 +18,30 @@ The `ModLoader` class is designed to work in conjunction with the `ModSystem` cl
 
 ## Signals
 
-None
+### finished_loading
+
+```gdscript
+signal finished_loading
+```
+
+This signal is emitted when all mods have been loaded and registered.
 
 ***
 
 ## Properties
 
-None
+### is_finished_loading
+
+```gdscript
+var registered_mods: Array[Mod]
+```
+
+If `true`, all mods have been loaded and registered.
+
+**Type**
+
+`bool`
+
 
 ***
 
