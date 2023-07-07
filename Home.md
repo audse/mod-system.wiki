@@ -6,7 +6,7 @@
 4. [Implementation](#implementation)
     1. [From a Game Developer's Perspective](#from-a-game-developers-perspective)
     2. [From a Modder's Perspective](#from-a-modders-perspective)
-5. [Class Documentation](#class-documentation)
+5. [Documentation](#documentation)
 
 ## Overview
 
@@ -75,20 +75,6 @@ This is just a quick overview on how to create a mod. For more detail, check out
 
 4. Test your mod by enabling it in-game and verifying its behavior within the game.
 
+## Documentation
 
-
-## Class Documentation
-
-1. [Overview](addons/mod_system/wiki/overview.md)
-2. [Autoload](addons/mod_system/wiki/autoload) -  Singletons created when your game starts.
-	1. [ModClassDB](ModClassDB-Singleton) - Registers classes to be extensible by mods.
-	2. [ModLoader](ModLoader-Singleton) - Handles loading mods from the file system.
-	3. [ModSystem](ModSystem-Singleton) - Manages mod enabling, disabling, and granting.
-3. [Resources](addons/mod_system/wiki/resources) - Data and asset classes.
-	1. [ModAsset](addons/mod_system/wiki/resources/mod_asset.md) - Stores a key and asset pair.
-	2. [ModInstanceScript](addons/mod_system/wiki/resources/mod_instance_script.md) - Main script run upon granting a mod.
-	3. [ModInstance](addons/mod_system/wiki/resources/mod_instance.md) - An instance of a mod after it's granted to an in-game object.
-	4. [ModScript](addons/mod_system/wiki/resources/mod_script.md) - Extension of native GDScript class that registers itself to ModClassDB.
-	5. [ModSettings](addons/mod_system/wiki/resources/mod_settings.md) - Stores user preferences related to mod management.
-	6. [Mod](addons/mod_system/wiki/resources/mod.md) - Defines a mod's metadata, assets, and behavior.
-	7. [RegisteredClass](addons/mod_system/wiki/resources/registered_class.md) - Represents a class registered in ModClassDB.
+See [the documentation website](https://audse.github.io/mod-system-docs/).
